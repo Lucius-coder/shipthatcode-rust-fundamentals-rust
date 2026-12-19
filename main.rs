@@ -1,13 +1,21 @@
-use std::io;
+use std::io::{self, BufRead};
 
 fn main() {
-    // Already done for you: read one line of input into `name` and drop the
-    // Enter key from its end. A later lesson explains how this works.
-    let mut line = String::new();
-    io::stdin().read_line(&mut line).unwrap();
-    let name = line.trim_end_matches(|c| c == '\r' || c == '\n');
+    let stdin = io::stdin();
+    let mut lines = stdin.lock().lines();
+    let first = lines.next().unwrap().unwrap();
+    let second = lines.next().unwrap().unwrap();
 
-    // TODO: print the two lines described in the exercise.
-    // Use a {} placeholder for name; do not type any name yourself.
-    let _ = name;
+    // Convert text to i64 after removing extra spaces
+    let first: i64 = first.trim().parse().unwrap();
+    let second: i64 = second.trim().parse().unwrap();
+
+    // Start the running total at 0
+    let mut total = 0;
+
+    total += first;
+    println!("{}", total);
+
+    total += second;
+    println!("{}", total);
 }
